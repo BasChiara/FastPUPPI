@@ -16,12 +16,13 @@ process.maxEvents = cms.untracked.PSet( input = cms.untracked.int32(-1))
 process.MessageLogger.cerr.FwkReport.reportEvery = 1
 
 process.source = cms.Source("PoolSource",
-    fileNames = cms.untracked.vstring('file:inputs125X.root'),
+    fileNames = cms.untracked.vstring('file:inputs140X.root'),
     inputCommands = cms.untracked.vstring("keep *", 
             "drop l1tPFClusters_*_*_*",
             "drop l1tPFTracks_*_*_*",
             "drop l1tPFCandidates_*_*_*",
-            "drop l1tTkPrimaryVertexs_*_*_*")
+            "drop l1tTkPrimaryVertexs_*_*_*"
+    )
 )
 
 process.load('Configuration.Geometry.GeometryExtendedRun4D110Reco_cff')
@@ -168,10 +169,12 @@ process.l1pfmetTable = cms.EDProducer("L1PFMetTableProducer",
 )
 process.l1pfmetCentralTable = process.l1pfmetTable.clone(genMet = "genMetCentralTrue", flavour = "Central")
 
+
 monitorPerf("L1Calo", "l1tLayer1:Calo")
 monitorPerf("L1TK",   "l1tLayer1:TK")
 monitorPerf("L1PF",    "l1tLayer1:PF")
 monitorPerf("L1Puppi", "l1tLayer1:Puppi")
+
 
 # to check available tags:
 #process.content = cms.EDAnalyzer("EventContentAnalyzer")
@@ -842,13 +845,15 @@ def saveCands():
 
 def saveGenCands():
     process.gencandTable = cms.EDProducer("L1PFCandTableProducer",
-                                           commonSel = cms.string("pt > 0.0"),
+                                           commonSel = cms.string("(pt > 0.0) && (status == 1 || status == 2 || abs(pdgId) == 531)"),
                                            cands = cms.PSet(
-                                               Gen = cms.InputTag("genParticlesForMETAllVisible")
+                                               Gen = cms.InputTag("genParticles")
                                            ),
                                            moreVariables = cms.PSet(
-                                               pdgId = cms.string("pdgId"),
-                                               charge = cms.string("charge")
+                                               pdgId        = cms.string("pdgId"),
+                                               motherIdx    = cms.string("?numberOfMothers>0?motherRef(0).key():-1"), # not absolut idx because int16
+                                               charge       = cms.string("charge")
+
                                            ),
                                       )
     process.p += process.gencandTable
