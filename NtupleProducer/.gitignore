@@ -1,0 +1,7 @@
+*.report.txt
+*.root
+*.dump
+runPerformanceNTuple_*job*
+runPerformanceNTuple_*sh
+runPerformanceNTuple_*log
+production/*/crab_*

@@ -700,7 +700,7 @@ def addStaEG(postfix=""):
     process.extraPFStuff.add(staEgEEEmuTable)
 
 
-def addTkEG(doL1=False, doL2=True, postfix=""):        
+def addTkEG(doL1=False, doL2=True, postfix=""): # FIXME : pick the correct version of CMSSW
     def getTkEgTables(slice, postfix, tkem_inputtag, tkele_inputtag):
         tkEmTable = cms.EDProducer("SimpleCandidateFlatTableProducer",
                         name = cms.string("TkEm"+slice+postfix),
@@ -1034,26 +1034,51 @@ def saveCands():
                                            moreVariables = cms.PSet(
                                                puppiWeight = cms.string("puppiWeight"),
                                                pdgId       = cms.string("pdgId"),
-                                               charge      = cms.string("charge")
+                                               charge      = cms.string("charge"),
+                                               z0           = cms.string("vz"),
+                                               x0           = cms.string("vx"),
+                                               y0           = cms.string("vy"),
+                                               dxy          = cms.string("dxy"),
+                                               #id           = cms.string("id"),  -> (?) do not correspond #https://twiki.cern.ch/twiki/bin/view/CMSPublic/SWGuideParticleFlow
+                                               #isEle        = cms.string("Electron"),
+                                               #isMu         = cms.string("Muon"),
+                                               #isPhoton     = cms.string("Photon"),
+                                               #isCHad       = cms.string("ChargedHadron"),
+                                               #isNHad       = cms.string("NeutralHadron"),
                                            ),
                                        )
     monitorPerf("L1PF", "l1tLayer1:PF", saveCands=True)
     monitorPerf("L1Puppi", "l1tLayer1:Puppi", saveCands=True)
     process.p += process.l1pfcandTable
 
-def saveGenCands():
+
+
+def saveGenCands(): # save GEN stable particles 
     process.gencandTable = cms.EDProducer("L1PFCandTableProducer",
-                                           commonSel = cms.string("pt > 0.0"),
+                                           commonSel = cms.string("(pt > 0.0) && (status == 1)"),
                                            cands = cms.PSet(
-                                               Gen = cms.InputTag("genParticlesForMETAllVisible")
+                                               Gen = cms.InputTag("genParticles")
                                            ),
                                            moreVariables = cms.PSet(
-                                               pdgId = cms.string("pdgId"),
-                                               charge = cms.string("charge")
+                                               pdgId        = cms.string("pdgId"),
+                                               motherIdx    = cms.string("?numberOfMothers>0?motherRef(0).key():-1"), # not absolut idx because int16
+                                               charge       = cms.string("charge"),
+                                               z0           = cms.string("vz"),
+                                               x0           = cms.string("vx"),
+                                               y0           = cms.string("vy"),
                                            ),
                                       )
     process.p += process.gencandTable
 
+def saveGenTauCands():
+   process.genTauTable = cms.EDProducer("PartGenTableProducer",
+                                        name         = cms.string("GenTau"),
+                                        src          = cms.InputTag("genParticles"),
+                                        cut          = cms.string("(status == 1) || (status == 2)"),
+                                        part_pdgId   = cms.int32(15),
+                                        mother_pdgId = cms.int32(531),
+    )
+   process.p += process.genTauTable
 
 
 addTkMu()

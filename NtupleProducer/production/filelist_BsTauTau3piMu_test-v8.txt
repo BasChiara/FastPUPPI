@@ -1,0 +1,1 @@
+/store/group/phys_bphys/cbasile/BsTauTau-L1Scouting/summer26/mc/BsTauTau3piMu_Phase2-PU200_GS-DIGIRAW-MINIAOD/BsTauTau3piMu_test_v8/test_v8/260625_122503/0000/BsTauTau_3piMu_DIGIRECOMiniAOD_1.root
