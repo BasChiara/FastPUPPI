@@ -30,7 +30,9 @@ process.source = cms.Source("PoolSource",
         #'/store/mc/Phase2Spring24DIGIRECOMiniAOD/SingleElectron_Pt-2To200-gun/GEN-SIM-DIGI-RAW-MINIAOD/PU200_Trk1GeV_140X_mcRun4_realistic_v4-v1/2560000/c598c5a7-d4d8-489d-bbc7-43fe9aa6b350.root'
         ## Bs->TauTau
         #'/store/mc/Phase2Spring24DIGIRECOMiniAOD/BsToTauTau_3Pi_SoftQCDnonD_TuneCP5_14TeV-pythia8-evtgen/GEN-SIM-DIGI-RAW-MINIAOD/PU200_AllTP_140X_mcRun4_realistic_v4-v1/2530000/003e6132-de40-460b-a6e1-458e74dfc89a.root', # 3Pi3Pi
-        '/store/group/phys_bphys/cbasile/BsTauTau-L1Scouting/summer26/mc/BsTauTau3piMu_Phase2-PU200_GS-DIGIRAW-MINIAOD/BsTauTau3piMu_test_v8/test_v8/260625_122503/0000/BsTauTau_3piMu_DIGIRECOMiniAOD_1.root', # 3PiMu
+        #'/store/group/phys_bphys/cbasile/BsTauTau-L1Scouting/summer26/mc/BsTauTau3piMu_Phase2-PU200_GS-DIGIRAW-MINIAOD/BsTauTau3piMu_test_v8/test_v8/260625_122503/0000/BsTauTau_3piMu_DIGIRECOMiniAOD_1.root', # 3PiMu
+        ## MinBias
+       '/store/mc/Phase2Spring24DIGIRECOMiniAOD/MinBias_TuneCP5_14TeV-pythia8/GEN-SIM-DIGI-RAW-MINIAOD/PU200ALCA_140X_mcRun4_realistic_v4-v2/130000/d37d8724-29b6-4cbc-ba8a-5fd3bf866f6e.root' 
 ),
 
     inputCommands = cms.untracked.vstring(

@@ -30,8 +30,12 @@ if __name__ == '__main__':
                         help='path to the .sh file with the chain commands'
                         )
     parser.add_argument('--filelist',
-                        type=str, required=True,
+                        type=str, required=False,
                         help='input filelist, one file per row'
+                        )
+    parser.add_argument('--dataset',
+                        type=str, required=False,
+                        help='central dataset name'
                         )
     parser.add_argument('--process_name',
                         type=str, default='BsTauTau3piMu',
@@ -72,8 +76,21 @@ if __name__ == '__main__':
     config_file     = args.config
     executable      = args.executable
     infilelist      = []
-    with open(args.filelist) as f:
-        infilelist = [line.strip() for line in f if line.strip()]
+    cmsdataset      = None
+    if args.filelist and args.dataset:
+        print("[ERROR] specify either the filelist or the dataset. exit.")
+        sys.exit(1)
+    if args.filelist:
+        print("---- running on list of files ----")
+        with open(args.filelist) as f:
+            infilelist = [line.strip() for line in f if line.strip()]
+        if len(infilelist) == 0:
+            print(f"[ERROR] no valide files found in {args.filelist}. exit.")
+            sys.exit(1)
+    if args.dataset:
+        print("---- running on CMS dataset ----")
+        cmsdataset = args.dataset
+
 
 
     process_name    = args.process_name
@@ -96,10 +113,6 @@ if __name__ == '__main__':
     dataset_name    = '_'.join(filter(None, [process_name, tag, version]))
     dataset_tag     = '_'.join(filter(None, [tag, version]))
 
-    #request_name    = '_'.join([process_name, tag, step, version])
-    #work_area       = '_'.join([process_name, campaign, step]) 
-    #dataset_tag     = '_'.join([process_name, tag, campaign, step, version])
-    #dataset_name    = '_'.join([process_name, tag, 'TuneCP5_nDQCD_14TeV_pythia8', campaign, step, version])
 
     # CRAB configuration 
     config = config()
@@ -112,19 +125,20 @@ if __name__ == '__main__':
 
     config.section_('Data')
     config.Data.publication          = False
-    config.Data.outputPrimaryDataset = dataset_name 
     config.Data.outLFNDirBase        = os.path.join(args.output_dir, config.General.workArea)  
     config.Data.outputDatasetTag     = dataset_tag
     config.Data.splitting            = 'FileBased'
-    if True: # run on filelist  
+    if infilelist: # run on filelist  
         config.Data.userInputFiles       = infilelist
         config.Data.totalUnits           = len(infilelist) if totalunits < 0 else totalunits
-    if False: # run on existing dataset
+        config.Data.outputPrimaryDataset = dataset_name 
+    elif cmsdataset : # run on existing dataset
         # chiara: check on DAS the DBS (no need for genfragments)
-        config.Data.inputDBS = 'global'
-        #config.Data.inputDBS = 'phys03'
-        config.Data.inputDataset = ''
-    config.Data.unitsPerJob          = unitsjob
+        config.Data.inputDBS            = 'global'
+        #config.Data.inputDBS           = 'phys03'
+        config.Data.inputDataset        = cmsdataset
+        if (totalunits > 0) : config.Data.totalUnits          = totalunits
+    config.Data.unitsPerJob         = unitsjob
 
 
     config.section_('JobType')
@@ -144,7 +158,7 @@ if __name__ == '__main__':
 
     config.section_('Site')
     config.Site.storageSite = 'T2_CH_CERN'
-    if True:
+    if infilelist:
         config.Site.whitelist = ['T2_CH_CERN']
 
     # check output lenght < 255 character limits
