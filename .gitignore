@@ -1,4 +1,5 @@
 __init__.py
+crab_*/
 *.root
 *.pyc
 .*.swp
