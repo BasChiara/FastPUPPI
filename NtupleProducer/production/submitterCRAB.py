@@ -54,7 +54,7 @@ if __name__ == '__main__':
                         help='tag for the production'
                         )
     parser.add_argument('-v', '--version',
-                        type=str, default='v0',
+                        type=str, default='0',
                         help='Version of the production'
                         )
     parser.add_argument('-N', '--totalUnits',
@@ -96,7 +96,7 @@ if __name__ == '__main__':
     process_name    = args.process_name
     tag             = args.tag
     campaign        = args.campaign
-    step            = 'L1PF'
+    step            = 'L1PFTkLep'
     production_tag  = datetime.date.today().strftime('%Y%b%d')
     version         = 'v'+str(args.version)
 
@@ -109,7 +109,7 @@ if __name__ == '__main__':
     # outLFNDirBase -> output_dir + work_area
     # outputPrimaryDataset / outputDatasetTag must stay SHORT: campaign/step/process info
     request_name    = '_'.join(filter(None, [process_name, tag, step, version]))
-    work_area       = '_'.join([process_name, campaign, step])
+    work_area       = '_'.join(["crab", process_name, campaign, step])
     dataset_name    = '_'.join(filter(None, [process_name, tag, version]))
     dataset_tag     = '_'.join(filter(None, [tag, version]))
 

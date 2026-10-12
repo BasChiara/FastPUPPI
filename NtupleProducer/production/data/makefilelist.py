@@ -15,9 +15,9 @@ if __name__ == "__main__":
         print(f"[ERROR] usage: {sys.argv[0]} <directory> <output_file>")
         sys.exit(1)
     # input directory
-    if not os.path.isdir(args[0]):
-        print(f"[ERROR] {args[0]} is not a valid directory")
-        sys.exit(1)
+    #if not os.path.isdir(args[0]):
+    #    print(f"[ERROR] {args[0]} is not a valid directory")
+    #    sys.exit(1)
     files = glob.glob(os.path.join(args[0], "*.root"))
     # output file
     output_txt = args[1]
